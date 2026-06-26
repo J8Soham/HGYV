@@ -1,0 +1,32 @@
+services:
+  # The PostgreSQL Database
+  db:
+    image: postgres:15-alpine
+    container_name: kpop_evaluator_db
+    environment:
+      POSTGRES_USER: kpop_admin
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: kpop_evaluator
+    ports:
+      - "5432:5432"
+    volumes:
+      # This mounts the initialization script. 
+      # When the container starts for the first time, it will run any SQL scripts found in this directory.
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql
+      # Persist data so it doesn't get wiped out when the container stops
+      - postgres_data:/var/lib/postgresql/data
+
+  # pgAdmin - A Web UI to interact with your Postgres database
+  pgadmin:
+    image: dpage/pgadmin4
+    container_name: kpop_evaluator_pgadmin
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@kpopevaluator.com
+      PGADMIN_DEFAULT_PASSWORD: ${DB_PASSWORD}
+    ports:
+      - "5050:80"
+    depends_on:
+      - db
+
+volumes:
+  postgres_data:

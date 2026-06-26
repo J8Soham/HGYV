@@ -1,0 +1,1 @@
+I watched the Pop Star Academy: KATSEYE a while back so always wanted to make something like this lol
